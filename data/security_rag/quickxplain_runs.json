@@ -1,0 +1,261 @@
+{
+  "exact_minimal_conflict_count": 3,
+  "mean_f1_on_active_conflicts": 0.6061,
+  "mean_queries_on_active_conflicts": 7.5,
+  "mean_savings_vs_naive_r_pct": 75.73,
+  "n_active_conflicts": 6,
+  "n_base_clean_runs": 8,
+  "n_total_runs": 10,
+  "runs": [
+    {
+      "case_id": "CIRC-02-SAML2",
+      "exact_match": false,
+      "f1": 0.5455,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 0.375,
+      "predicted_conflict": [
+        "D4a",
+        "D4b",
+        "D4c",
+        "DX1",
+        "DX2",
+        "DX3",
+        "DX4",
+        "DX5"
+      ],
+      "qx_queries": 7,
+      "recall": 1.0,
+      "savings_vs_naive_r_pct": 87.5,
+      "status": "NON_MONOTONE_FALLBACK",
+      "suite_split": "circular_reachability"
+    },
+    {
+      "case_id": "CIRC-02-SAML2",
+      "exact_match": false,
+      "f1": 0.5455,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "zai-org/GLM-5.3-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 0.375,
+      "predicted_conflict": [
+        "D4a",
+        "D4b",
+        "D4c",
+        "DX1",
+        "DX2",
+        "DX3",
+        "DX4",
+        "DX5"
+      ],
+      "qx_queries": 6,
+      "recall": 1.0,
+      "savings_vs_naive_r_pct": 89.29,
+      "status": "NON_MONOTONE_FALLBACK",
+      "suite_split": "circular_reachability"
+    },
+    {
+      "case_id": "CIRC-08-AUTHLIB",
+      "exact_match": false,
+      "f1": 0.0,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 0.0,
+      "predicted_conflict": [],
+      "qx_queries": 2,
+      "recall": 0.0,
+      "savings_vs_naive_r_pct": 96.43,
+      "status": "NO_CONFLICT_IN_SUSPECT_SET",
+      "suite_split": "circular_reachability"
+    },
+    {
+      "case_id": "CIRC-08-AUTHLIB",
+      "exact_match": false,
+      "f1": 0.5,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "zai-org/GLM-5.3-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 1.0,
+      "predicted_conflict": [
+        "D4a"
+      ],
+      "qx_queries": 10,
+      "recall": 0.3333,
+      "savings_vs_naive_r_pct": 82.14,
+      "status": "EXACT_MINIMAL_CONFLICT",
+      "suite_split": "circular_reachability"
+    },
+    {
+      "case_id": "CFG-01-JDOM",
+      "exact_match": true,
+      "f1": 1.0,
+      "gold_offending": [
+        "D4"
+      ],
+      "mode": "single",
+      "model": "zai-org/GLM-5.3-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 9,
+      "naive_loo_queries": 9,
+      "precision": 1.0,
+      "predicted_conflict": [
+        "D4"
+      ],
+      "qx_queries": 7,
+      "recall": 1.0,
+      "savings_vs_naive_r_pct": 22.22,
+      "status": "EXACT_MINIMAL_CONFLICT",
+      "suite_split": "config_default_dos"
+    },
+    {
+      "case_id": "CFG-02-AIOHTTP",
+      "exact_match": false,
+      "f1": 0.0,
+      "gold_offending": [
+        "D4"
+      ],
+      "mode": "single",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 9,
+      "naive_loo_queries": 9,
+      "precision": 0.0,
+      "predicted_conflict": [],
+      "qx_queries": 1,
+      "recall": 0.0,
+      "savings_vs_naive_r_pct": 88.89,
+      "status": "BASE_ALREADY_FAILS",
+      "suite_split": "config_default_dos"
+    },
+    {
+      "case_id": "CFG-03-EMLPARSER",
+      "exact_match": false,
+      "f1": 0.0,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 0.0,
+      "predicted_conflict": [],
+      "qx_queries": 1,
+      "recall": 0.0,
+      "savings_vs_naive_r_pct": 98.21,
+      "status": "BASE_ALREADY_FAILS",
+      "suite_split": "config_default_dos"
+    },
+    {
+      "case_id": "CFG-03-EMLPARSER",
+      "exact_match": false,
+      "f1": 0.5455,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "zai-org/GLM-5.3-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 0.375,
+      "predicted_conflict": [
+        "D4a",
+        "D4b",
+        "D4c",
+        "DX1",
+        "DX2",
+        "DX3",
+        "DX4",
+        "DX5"
+      ],
+      "qx_queries": 9,
+      "recall": 1.0,
+      "savings_vs_naive_r_pct": 83.93,
+      "status": "NON_MONOTONE_FALLBACK",
+      "suite_split": "config_default_dos"
+    },
+    {
+      "case_id": "CFG-07-SPRINGBATCH",
+      "exact_match": false,
+      "f1": 0.0,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 0.0,
+      "predicted_conflict": [],
+      "qx_queries": 2,
+      "recall": 0.0,
+      "savings_vs_naive_r_pct": 96.43,
+      "status": "NO_CONFLICT_IN_SUSPECT_SET",
+      "suite_split": "config_default_dos"
+    },
+    {
+      "case_id": "CFG-07-SPRINGBATCH",
+      "exact_match": false,
+      "f1": 0.5,
+      "gold_offending": [
+        "D4a",
+        "D4b",
+        "D4c"
+      ],
+      "mode": "split3",
+      "model": "zai-org/GLM-5.3-Flash",
+      "n_suspect_gl": 8,
+      "naive_exhaustive_r_queries": 56,
+      "naive_loo_queries": 9,
+      "precision": 1.0,
+      "predicted_conflict": [
+        "D4a"
+      ],
+      "qx_queries": 6,
+      "recall": 0.3333,
+      "savings_vs_naive_r_pct": 89.29,
+      "status": "EXACT_MINIMAL_CONFLICT",
+      "suite_split": "config_default_dos"
+    }
+  ],
+  "schema_version": "biccd_security_rag_quickxplain_v1"
+}

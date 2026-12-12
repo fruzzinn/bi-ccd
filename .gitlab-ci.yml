@@ -1,0 +1,16 @@
+image: python:3.12-slim
+
+stages:
+  - verify
+
+verify_bi_ccd:
+  stage: verify
+  script:
+    - python -m pip install --upgrade pip
+    - pip install -e ".[dev]"
+    - ruff check src scripts tests
+    - python -m compileall -q src scripts tests
+    - pytest -v
+    - python scripts/check_public_hygiene.py
+    - biccd verify-hygiene
+    - biccd reproduce-offline --out /tmp/biccd_ci_repro

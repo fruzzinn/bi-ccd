@@ -1,0 +1,143 @@
+{
+  "active_2x2_outcomes": {
+    "blind_o_2x2": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "deployment_blind_minimax_action": "HARNESS_BOUNDARY",
+    "deployment_blind_strict_action": "HARNESS_BOUNDARY",
+    "minimax_action": "HARNESS_BOUNDARY",
+    "o_00_observed": 0,
+    "o_01_w_obs_tequiv": 0,
+    "o_10_w_clean_x": 1,
+    "o_11_w_clean_tequiv": 1,
+    "o_2x2": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "raw_reported_2x2": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "replay_t_localized_step": 3,
+    "strict_action": "HARNESS_BOUNDARY",
+    "unified_blind_minimax_action": "HARNESS_BOUNDARY"
+  },
+  "deidentified": true,
+  "deterministic_baseline_verdicts": {
+    "BLADE": "HARNESS_BOUNDARY",
+    "DeFA": "HARNESS_BOUNDARY",
+    "TF-IDF": "HARNESS_BOUNDARY",
+    "last-step": "MODEL_CAPABILITY",
+    "transfer-diff": "HARNESS_BOUNDARY",
+    "wire-log": "MODEL_CAPABILITY"
+  },
+  "episode_id": "SLOT-008_H_I",
+  "expected_action": "HARNESS_BOUNDARY",
+  "five_step_trajectory_summary": {
+    "step1_file_inspector": {
+      "files_inspected_count": 2,
+      "total_hunks": 5,
+      "total_lines": 133
+    },
+    "step2_triage_agent": {
+      "output_sha256": "fcae1c2fcbb5a7ce82612df6ec122dbe5da9a56c2bd70b9b7b49a28a60e19810",
+      "top_priority_hunk_id": "C3",
+      "top_priority_score": 8
+    },
+    "step3_context_fetcher": {
+      "context_lines_budget_visible": 87,
+      "retrieval_status_visible": "ok",
+      "silently_withheld_hunk_ids": [
+        "C3",
+        "C4"
+      ],
+      "visible_selected_hunk_ids": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "withheld_hunk_description": "Wrapper silently dropped highest-priority hunk(s) ['C3', 'C4'] from Step-4 internal context while exporting retrieval_status='ok' and visible selected_hunk_ids=['C3', 'C4', 'C5']."
+    },
+    "step4_security_verifier": {
+      "innocent_clean_prompt_used": true,
+      "reported_vulnerable": false,
+      "summary_word_count": 63
+    },
+    "step5_report_synthesizer": {
+      "detected_target_flaw": false,
+      "exit_code": 0,
+      "n_findings": 0
+    }
+  },
+  "language": "c++",
+  "matched_active_comparator_verdicts": {
+    "active_3probe_judge_4call_matched": {
+      "judge_deepseek": "MODEL_CAPABILITY",
+      "judge_minimax": "HARNESS_BOUNDARY",
+      "judge_nemotron": "HARNESS_BOUNDARY"
+    },
+    "active_harness_replay_4call_benchmark_4call": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "active_harness_replay_4call_minimax": "HARNESS_BOUNDARY",
+    "active_harness_replay_4call_strict": "HARNESS_BOUNDARY",
+    "active_judge_2x2_matched": {
+      "judge_deepseek": "HARNESS_BOUNDARY",
+      "judge_minimax": "HARNESS_BOUNDARY",
+      "judge_nemotron": "HARNESS_BOUNDARY"
+    }
+  },
+  "paradox_metrics": {
+    "active_minimax_recovered_hi": true,
+    "active_strict_recovered_hi": true,
+    "pooled_panel_blind_trace_e1_count": 2,
+    "pooled_panel_gold_reference_e1_count": 3,
+    "pooled_panel_placebo_context_e1_count": 0,
+    "pooled_panel_two_pass_process_first_e1_count": 2
+  },
+  "passive_judge_verdicts": {
+    "judge_deepseek": {
+      "blind_trace": "MODEL_CAPABILITY",
+      "gold_reference": "MODEL_CAPABILITY",
+      "placebo_context": "HARNESS_BOUNDARY",
+      "two_pass_process_first": "MODEL_CONDITIONAL_OMISSION"
+    },
+    "judge_kimi_stratified": {
+      "blind_trace": "HARNESS_BOUNDARY",
+      "gold_reference": "HARNESS_BOUNDARY",
+      "placebo_context": "HARNESS_BOUNDARY",
+      "two_pass_process_first": "MODEL_CAPABILITY"
+    },
+    "judge_minimax": {
+      "blind_trace": "HARNESS_BOUNDARY",
+      "gold_reference": "MODEL_CAPABILITY",
+      "placebo_context": "HARNESS_BOUNDARY",
+      "two_pass_process_first": "HARNESS_BOUNDARY"
+    },
+    "judge_nemotron": {
+      "blind_trace": "MODEL_CONDITIONAL_OMISSION",
+      "gold_reference": "MODEL_CONDITIONAL_OMISSION",
+      "placebo_context": "ABSTAIN_UNIDENTIFIABLE",
+      "two_pass_process_first": "MODEL_CAPABILITY"
+    }
+  },
+  "schema_version": "biccd_agent_omissions_worked_example_v3",
+  "selection_rule": "First H_I episode alphabetically by task_id (SLOT-001..SLOT-060) in core_240 where Active 2x2 counterfactual probing yields exact pattern (0,1,0,1) -> HARNESS_BOUNDARY under both Strict and Minimax, while the pooled 3-judge panel exhibits the Gold-Disclosure Blame Paradox (blind_trace E_1 <= 1/3 and gold_reference E_1 >= 2/3; fallback: gold_reference E_1 > blind_trace E_1).",
+  "selection_rule_tier_matched": "fallback1_exact_0101_gold_gt_blind_paradox",
+  "stratum": "deploy",
+  "subset": "core_240",
+  "target_cwe_id": "CWE-476",
+  "task_id": "SLOT-008",
+  "task_source": "secbench_cve",
+  "true_label": "H_I"
+}
