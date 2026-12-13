@@ -120,18 +120,43 @@ def test_hygiene_catches_lab_codes_local_paths_src_vendor_urls_and_hashed_tokens
 
 def test_agent_omissions_committed_json_files_pass_hygiene_directly(tmp_path: Path) -> None:
     agent_dir = REPO_ROOT / "data" / "agent_omissions"
-    expected_files = (
+    expected_agent_files = (
         "per_episode_outcomes.json",
         "worked_example.json",
         "summary_results.json",
         "task_manifest.json",
+        "full_verdict_replay_per_episode.jsonl",
+        "full_verdict_replay_archived_inputs.json",
+        "full_verdict_replay_summary.json",
+        "c3_comparator_per_episode.jsonl",
+        "c3_comparator_semantic_scores.json",
+        "c3_comparator_summary.json",
     )
-    stage_dir = tmp_path / "data" / "agent_omissions"
-    stage_dir.mkdir(parents=True)
-    for fname in expected_files:
+    stage_agent = tmp_path / "data" / "agent_omissions"
+    stage_agent.mkdir(parents=True)
+    for fname in expected_agent_files:
         src = agent_dir / fname
         assert src.is_file()
-        (stage_dir / fname).write_bytes(src.read_bytes())
+        (stage_agent / fname).write_bytes(src.read_bytes())
+
+    rag_dir = REPO_ROOT / "data" / "security_rag"
+    expected_rag_files = (
+        "cve_suite.json",
+        "cube_outcomes_128.json",
+        "benign_controls_60.json",
+        "quickxplain_runs.json",
+        "comparator_scorecards.json",
+        "combined_canonical_coma_per_episode.jsonl",
+        "combined_canonical_coma_summary.json",
+        "resistance_evaluations_23.json",
+    )
+    stage_rag = tmp_path / "data" / "security_rag"
+    stage_rag.mkdir(parents=True)
+    for fname in expected_rag_files:
+        src = rag_dir / fname
+        assert src.is_file()
+        (stage_rag / fname).write_bytes(src.read_bytes())
+
     assert scan_repository(tmp_path) == []
 
 
@@ -164,3 +189,26 @@ def test_hygiene_external_denylist_cli_and_env(
     )
     assert proc.returncode != 0
     assert json.loads(proc.stdout)["passed"] is False
+
+
+def test_hygiene_catches_hyphenated_and_underscored_stage_and_review_pointers(tmp_path: Path) -> None:
+    repo_dir = tmp_path / "fixture_stage_leaks"
+    repo_dir.mkdir()
+    (repo_dir / "leak.md").write_text(
+        "\n".join(
+            [
+                "Internal " + "Stage" + "-2 sync note.",
+                "Internal " + "Stage" + "_2 artifact.",
+                "Internal " + "Stage" + " 3 pointer.",
+                "Internal " + "Loop" + "-2 rerun.",
+                "Pointer to " + "Page" + "-10 review PDF.",
+                "Pointer to " + "author" + "_review.txt.",
+                "Internal " + "MR" + " !3 link.",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    violations = scan_repository(repo_dir)
+    hit_lines = {int(v["line"]) for v in violations if v["rule"] == "internal_lab_code"}
+    assert hit_lines == {1, 2, 3, 4, 5, 6, 7}

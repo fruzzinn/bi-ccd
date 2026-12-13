@@ -32,21 +32,30 @@ Generated artifacts appear under `outputs/repro/tables/` (`setting1_tables.md`, 
 
 | Setting | Key Metric | Reproduced Value |
 | :--- | :--- | :---: |
-| **Setting 1** (Agent Omissions) | Bi-CCD Deployment Strict 4-Class Accuracy | **72.50%** (95% CI `[66.67, 78.33]`) |
+| **Setting 1** (Agent Omissions) | Bi-CCD Standard (Deployment Strict) 4-Class Accuracy | **72.50%** (95% CI `[66.67, 78.33]`) |
 | **Setting 1** (Agent Omissions) | Bi-CCD Benchmark Strict 4-Class Accuracy | **72.08%** (95% CI `[66.25, 77.92]`) |
-| **Setting 1** (Agent Omissions) | Bi-CCD Benchmark Minimax 4-Class Accuracy / $E_2$ on $M_{\text{cap}}$ | **47.92%** / **0.00%** |
+| **Setting 1** (Agent Omissions) | Bi-CCD Conservative (Benchmark Minimax) 4-Class Accuracy / $E_2$ on $H_{\text{cap}}$ | **47.92%** / **0.00%** |
+| **Setting 1** (Agent Omissions) | 3-Policy Timeout Sensitivity ($E_1$ on $H_I$: Headline / Transport / Transport+Parse) | **12/60** / **9/60** / **8/60** |
+| **Setting 1** (Agent Omissions) | Shared-Prefix 3-Fault Sensitivity (`H_I, H_M, H_{M+I}`, `n=180`) | **+11.3 pp** (`[+5.9, +16.9]`, `70.0%` vs `58.7%`) |
+| **Setting 1** (Agent Omissions) | Observed Matched-4-Call Replay (Paired-Placebo `2x2` / Resampling `2x2`) | **37.50%** / **35.00%** (`7/240` incomplete each) |
+| **Setting 1** (Agent Omissions) | Semantic $C^3$ (ICML 2026) View 1 (`n=120`, matched `7/60 = 11.67%` FAR) | **76.67%** vs **44.17%** (**+32.50 pp** `[24.17, 41.67]`) |
+| **Setting 1** (Agent Omissions) | Semantic $C^3$ View 2 (`n=240`, `50%` ceiling) / View 3 (`clean_40`) / Requests | **22.08%** ITA (`22.61%` CC) / **3/40 vs 4/40** / **2,764** (`9.9`/ep.) |
 | **Setting 1** (Agent Omissions) | 3-Probe Deterministic (Strict) 4-Class Accuracy | **58.75%** (95% CI `[54.17, 62.92]`) |
 | **Setting 1** (Agent Omissions) | Shared-Probe Active Judge (Pooled) 4-Class Accuracy | **54.58%** (95% CI `[50.97, 58.19]`) |
 | **Setting 1** (Agent Omissions) | Scoped 4-Call Active Judge (Pooled) 4-Class Accuracy | **42.08%** (95% CI `[39.31, 44.86]`) |
 | **Setting 1** (Agent Omissions) | Single-Axis Replay (Strict) 4-Class Accuracy | **40.42%** (95% CI `[36.67, 43.75]`) |
 | **Setting 1** (Agent Omissions) | Passive Judges (Blind / Placebo / Gold / Two-Pass) | **30.83%** / **31.94%** / **42.22%** / **36.53%** |
 | **Setting 1** (Agent Omissions) | Uncoupled Full-Rule Clean Controls (Complete-Case `n=38` / ITA `n=40`) | **35/38 = 92.11%** (`7.89%` FAR) / **35/40 = 87.50%** (`7.50%` FAR) |
-| **Setting 1** (Agent Omissions) | Unified Cohort-Blind Rule (`n=275`, Strict / Minimax) | **76.00%** / **72.36%** joint rate (`7.89%` clean FAR) |
+| **Setting 1** (Agent Omissions) | Unified Cohort-Blind Rule (`n=275`, Standard / Conservative Pooled Success) | **76.00%** / **72.36%** (`7.89%` clean FAR) |
 | **Setting 1** (Agent Omissions) | Residual Surface Cue-Audit Gate (Diagnostic) | **Failed** (`max_pairwise_surface_auroc = 0.9997` vs. `0.60` threshold) |
-| **Setting 2** (Security-RAG) | Bi-CCD Overall Accuracy (128 Cube Episodes) | **50.00%** (`0.00%` Benign/$M_{\text{cap}}$ FAR) |
+| **Setting 2** (Security-RAG) | Bi-CCD Overall Accuracy (128 Cube Episodes) / Common-Referral Sensitivity | **50.00%** (`64/128`, `0.00%` FAR) / **37.50%** (`48/128`) |
+| **Setting 2** (Security-RAG) | Combined `Canonical-Diff + COMA` (Per-Doc / Aggregate, `0/16` $H_M$, `0/16` $H_{M+I}$) | **63.28%** (`81/128`) / **57.81%** (`74/128`, `10/16` split, `0.00%` FAR) |
 | **Setting 2** (Security-RAG) | RAGOrigin (Black-Box Proxy) $H_0^{\text{mit}}$ False Accusation Rate | **100.00%** |
 | **Setting 2** (Security-RAG) | Paired Benign Controls False Principal Accusations | **0/60** pooled (95% CP UCB = **4.87%**; **0/30** per-control clusters, UCB = **9.50%**) |
-| **Setting 2** (Security-RAG) | QuickXplain Mean Query Savings on Active Conflicts (`|G_L|=8`) | **75.7%** vs. exhaustive subset search |
+| **Setting 2** (Security-RAG) | QuickXplain 10-Run Breakdown (Active 6 / +Baseline 8 / All 10; Always-All-8 Ref) | **45 / 47 / 51** queries (`75.7%` savings; Ref **F1 = 0.492**) |
+| **Setting 2** (Security-RAG) | 23-Case Resistance Breakdown (Table 11, `n_repeats=3`) | **0/23** strict / **1/23** any deg. (Log4Shell `5.00 -> 2.83`) |
+
+See [DATA_DOCUMENTATION.md](DATA_DOCUMENTATION.md) for the complete paper-to-code terminology crosswalk (`Bi-CCD Standard`/`Conservative` $\leftrightarrow$ `STRICT`/`MINIMAX`, `H_cap`/`H_ext`/`H_split` $\leftrightarrow$ `M_cap`/`H_I^{ext}`/`H_I^{split}`, `(W, N, E)`/`(S_ord, S_frm)` $\leftrightarrow$ `(B, M, E)`/`(S_B, S_M)`, `Payload-Ratio Heuristic` $\leftrightarrow$ `BLADE`), the `Who&When Pro v2` / `Leoxx/whowhen_pro` HF `taxonomy.yaml` crosswalk, and all per-artifact schemas.
 
 ---
 
@@ -101,6 +110,7 @@ biccd run-rag \
 ```text
 bi-ccd/
 ├── README.md
+├── DATA_DOCUMENTATION.md  # Terminology crosswalks, HF taxonomy mapping & reviewer sensitivities
 ├── LICENSE
 ├── pyproject.toml
 ├── .github/workflows/ci.yml
@@ -109,14 +119,15 @@ bi-ccd/
 │   ├── providers/         # LLMClient protocol, OpenAICompatibleClient (stdlib), MockLLMClient
 │   ├── protocol/          # T_equiv transforms, 2-axis/3-axis Bi-CCD, unified blind rule, QuickXplain
 │   ├── benchmarks/        # Setting 1 (5-step agent + active/passive judges) & Setting 2 (Security-RAG)
+│   ├── comparators.py     # Offline evaluators & parity checks for C^3, Full-Verdict Replay, Combined COMA & sensitivities
 │   ├── stats.py           # Task-clustered paired bootstrap CIs, Clopper-Pearson UCBs, z & Fisher tests
 │   ├── reproduce.py       # Offline per-episode Setting 1 & Setting 2 table & vector PDF reproduction
 │   ├── hygiene.py         # Fail-closed public hygiene & provider-agnosticism checks
 │   └── cli.py             # `biccd` CLI entry point
 ├── data/
 │   ├── README.md          # Dataset provenance, licenses, and external slice instructions
-│   ├── agent_omissions/   # De-identified 460 per-episode outcomes, worked C++ trace, manifest & summary
-│   └── security_rag/      # Frozen CVE suite, 128 cube outcomes, 60 benign controls, QuickXplain & scorecards
+│   ├── agent_omissions/   # 460 per-episode outcomes, full-verdict replay, C^3 comparator, worked example & manifest
+│   └── security_rag/      # CVE suite, 128 cube + gate inputs, Combined COMA, QuickXplain transcripts & 23 resistance evals
 ├── scripts/
 │   ├── reproduce_tables.py
 │   ├── reproduce_figures.py
@@ -126,6 +137,7 @@ bi-ccd/
     ├── test_protocol_attribution.py
     ├── test_benchmarks_smoke.py
     ├── test_offline_repro.py
+    ├── test_comparators_and_review_artifacts.py
     └── test_public_hygiene.py
 ```
 

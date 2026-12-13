@@ -118,8 +118,11 @@ def _build_rules() -> tuple[HygieneRule, ...]:
     )
     lab_code_pat = "|".join(
         [
-            r"\bStage[-_]0\b",
-            r"\bStage [1-3]\b",
+            r"\b[Ss]tage[-_\s]?[0-3]\b",
+            r"\b[Ll]oop[-_\s]?[1-3]\b",
+            r"\bPage[-_\s]?1[0]\b",
+            r"\bauthor[_]review\b",
+            r"\bMR\s*![0-9]+\b",
             r"\bR[2]-1\b",
             r"\bC-[v]3\b",
             r"\bKS[1-3]\b",
@@ -132,6 +135,7 @@ def _build_rules() -> tuple[HygieneRule, ...]:
             r"\bTB-[01][0-9]\b",
             r"\b(?:Item|Note)\s*#[0-9]+\b",
             r"\bnote2[3]\d{2}\b",
+            r"\bn2[3]\d{2}\b",
             r"\bwhowhen_omit_46[0]\b",
         ]
     )

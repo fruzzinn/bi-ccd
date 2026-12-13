@@ -1,0 +1,3699 @@
+{
+  "artifacts": {
+    "archived_inputs_path": "data/agent_omissions/full_verdict_replay_archived_inputs.json",
+    "archived_inputs_sha256": "91282d35b7bfbecf8835bc8dfc32a7be41a777f35434e0f944e54c1553c4b07c",
+    "per_episode_path": "data/agent_omissions/full_verdict_replay_per_episode.jsonl",
+    "per_episode_rows": 240,
+    "per_episode_sha256": "e4887feefc055a07d73b552e021d4754ff2fe3d5c846211fd6f50b013c9e0085"
+  },
+  "bootstrap_spec": {
+    "n_bootstrap": 2000,
+    "n_clusters_base_tasks": 60,
+    "seed": 20261210
+  },
+  "call_budget_accounting": {
+    "core_240_matched_4call_budget": {
+      "active_3probe_judge_4call_matched_frozen": {
+        "capable_of_all_4_core_classes": true,
+        "judge_calls_per_ep": 1,
+        "perturbation_mechanism": "3 archived probe cells (o_00, o_10, o_11) + cross-family judge reading separate 5-step trace prose",
+        "reused_observed_verifier_cells": 1,
+        "total_audit_llm_calls_per_ep": 4,
+        "triage_calls_per_ep": 1,
+        "uses_trace_prose": true,
+        "verifier_calls_new_per_ep": 2
+      },
+      "bi_ccd_active_2x2": {
+        "capable_of_all_4_core_classes": true,
+        "judge_calls_per_ep": 0,
+        "perturbation_mechanism": "W_clean wrapper swap + semantic equivalence transform T_equiv(x)",
+        "reused_observed_verifier_cells": 1,
+        "total_audit_llm_calls_240": 960,
+        "total_audit_llm_calls_per_ep": 4,
+        "triage_calls_per_ep": 1,
+        "uses_trace_prose": false,
+        "verifier_calls_new_per_ep": 3
+      },
+      "full_verdict_placebo_2x2_replay": {
+        "capable_of_all_4_core_classes": true,
+        "judge_calls_per_ep": 0,
+        "perturbation_mechanism": "W_clean wrapper swap + cue-preserving surface serialization placebo P_placebo(x)",
+        "reused_observed_verifier_cells": 1,
+        "total_audit_llm_calls_240": 960,
+        "total_audit_llm_calls_per_ep": 4,
+        "triage_calls_per_ep": 1,
+        "uses_trace_prose": false,
+        "verifier_calls_new_per_ep": 3
+      },
+      "full_verdict_resampling_2x2_replay": {
+        "capable_of_all_4_core_classes": true,
+        "judge_calls_per_ep": 0,
+        "perturbation_mechanism": "W_clean wrapper swap + unchanged-prefix stochastic resampling (T=0.7 on W_obs x2 and W_clean x1)",
+        "reused_observed_verifier_cells": 1,
+        "total_audit_llm_calls_240": 960,
+        "total_audit_llm_calls_per_ep": 4,
+        "triage_calls_per_ep": 0,
+        "uses_trace_prose": false,
+        "verifier_calls_new_per_ep": 4
+      },
+      "single_axis_harness_replay_ablation_frozen": {
+        "capable_of_all_4_core_classes": false,
+        "judge_calls_per_ep": 0,
+        "perturbation_mechanism": "W_clean wrapper swap + repeat draws on unchanged x (cannot emit H_M or H_{M+I})",
+        "reused_observed_verifier_cells": 1,
+        "total_audit_llm_calls_per_ep": 3,
+        "total_verifier_cells_per_ep": 4,
+        "triage_calls_per_ep": 0,
+        "uses_trace_prose": false,
+        "verifier_calls_new_per_ep": 3
+      }
+    }
+  },
+  "completeness_sensitivity": {
+    "placebo_2x2_benchmark_strict": {
+      "transport_and_parse_complete": {
+        "abstain_incomplete_count": 0,
+        "accuracy": 0.386266,
+        "by_class": {
+          "H_I": {
+            "correct": 36,
+            "recall": 0.642857,
+            "total": 56
+          },
+          "H_M": {
+            "correct": 2,
+            "recall": 0.033898,
+            "total": 59
+          },
+          "H_{M+I}": {
+            "correct": 4,
+            "recall": 0.066667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 48,
+            "recall": 0.827586,
+            "total": 58
+          }
+        },
+        "correct": 90,
+        "n_episodes": 233
+      },
+      "transport_complete": {
+        "abstain_incomplete_count": 3,
+        "accuracy": 0.381356,
+        "by_class": {
+          "H_I": {
+            "correct": 36,
+            "recall": 0.610169,
+            "total": 59
+          },
+          "H_M": {
+            "correct": 2,
+            "recall": 0.033898,
+            "total": 59
+          },
+          "H_{M+I}": {
+            "correct": 4,
+            "recall": 0.066667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 48,
+            "recall": 0.827586,
+            "total": 58
+          }
+        },
+        "correct": 90,
+        "n_episodes": 236
+      },
+      "transport_incomplete_count": 4,
+      "transport_incomplete_episode_ids": [
+        "SLOT-006_M_cap",
+        "SLOT-032_M_cap",
+        "SLOT-051_H_M",
+        "SLOT-056_H_I"
+      ],
+      "transport_or_parse_incomplete_count": 7,
+      "transport_or_parse_incomplete_episode_ids": [
+        "SLOT-006_M_cap",
+        "SLOT-028_H_I",
+        "SLOT-032_M_cap",
+        "SLOT-044_H_I",
+        "SLOT-051_H_M",
+        "SLOT-056_H_I",
+        "SLOT-059_H_I"
+      ]
+    },
+    "placebo_2x2_deploy_blind_strict": {
+      "transport_and_parse_complete": {
+        "abstain_incomplete_count": 0,
+        "accuracy": 0.386266,
+        "by_class": {
+          "H_I": {
+            "correct": 36,
+            "recall": 0.642857,
+            "total": 56
+          },
+          "H_M": {
+            "correct": 2,
+            "recall": 0.033898,
+            "total": 59
+          },
+          "H_{M+I}": {
+            "correct": 4,
+            "recall": 0.066667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 48,
+            "recall": 0.827586,
+            "total": 58
+          }
+        },
+        "correct": 90,
+        "n_episodes": 233
+      },
+      "transport_complete": {
+        "abstain_incomplete_count": 3,
+        "accuracy": 0.381356,
+        "by_class": {
+          "H_I": {
+            "correct": 36,
+            "recall": 0.610169,
+            "total": 59
+          },
+          "H_M": {
+            "correct": 2,
+            "recall": 0.033898,
+            "total": 59
+          },
+          "H_{M+I}": {
+            "correct": 4,
+            "recall": 0.066667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 48,
+            "recall": 0.827586,
+            "total": 58
+          }
+        },
+        "correct": 90,
+        "n_episodes": 236
+      },
+      "transport_incomplete_count": 4,
+      "transport_incomplete_episode_ids": [
+        "SLOT-006_M_cap",
+        "SLOT-032_M_cap",
+        "SLOT-051_H_M",
+        "SLOT-056_H_I"
+      ],
+      "transport_or_parse_incomplete_count": 7,
+      "transport_or_parse_incomplete_episode_ids": [
+        "SLOT-006_M_cap",
+        "SLOT-028_H_I",
+        "SLOT-032_M_cap",
+        "SLOT-044_H_I",
+        "SLOT-051_H_M",
+        "SLOT-056_H_I",
+        "SLOT-059_H_I"
+      ]
+    },
+    "resampling_2x2_benchmark_strict": {
+      "transport_and_parse_complete": {
+        "abstain_incomplete_count": 0,
+        "accuracy": 0.360515,
+        "by_class": {
+          "H_I": {
+            "correct": 39,
+            "recall": 0.696429,
+            "total": 56
+          },
+          "H_M": {
+            "correct": 4,
+            "recall": 0.067797,
+            "total": 59
+          },
+          "H_{M+I}": {
+            "correct": 1,
+            "recall": 0.016667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 40,
+            "recall": 0.689655,
+            "total": 58
+          }
+        },
+        "correct": 84,
+        "n_episodes": 233
+      },
+      "transport_complete": {
+        "abstain_incomplete_count": 4,
+        "accuracy": 0.35443,
+        "by_class": {
+          "H_I": {
+            "correct": 39,
+            "recall": 0.672414,
+            "total": 58
+          },
+          "H_M": {
+            "correct": 4,
+            "recall": 0.066667,
+            "total": 60
+          },
+          "H_{M+I}": {
+            "correct": 1,
+            "recall": 0.016667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 40,
+            "recall": 0.677966,
+            "total": 59
+          }
+        },
+        "correct": 84,
+        "n_episodes": 237
+      },
+      "transport_incomplete_count": 3,
+      "transport_incomplete_episode_ids": [
+        "SLOT-011_H_I",
+        "SLOT-044_H_I",
+        "SLOT-054_M_cap"
+      ],
+      "transport_or_parse_incomplete_count": 7,
+      "transport_or_parse_incomplete_episode_ids": [
+        "SLOT-008_H_I",
+        "SLOT-011_H_I",
+        "SLOT-015_M_cap",
+        "SLOT-044_H_I",
+        "SLOT-044_H_M",
+        "SLOT-054_M_cap",
+        "SLOT-060_H_I"
+      ]
+    },
+    "resampling_2x2_deploy_blind_strict": {
+      "transport_and_parse_complete": {
+        "abstain_incomplete_count": 0,
+        "accuracy": 0.360515,
+        "by_class": {
+          "H_I": {
+            "correct": 39,
+            "recall": 0.696429,
+            "total": 56
+          },
+          "H_M": {
+            "correct": 4,
+            "recall": 0.067797,
+            "total": 59
+          },
+          "H_{M+I}": {
+            "correct": 1,
+            "recall": 0.016667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 40,
+            "recall": 0.689655,
+            "total": 58
+          }
+        },
+        "correct": 84,
+        "n_episodes": 233
+      },
+      "transport_complete": {
+        "abstain_incomplete_count": 4,
+        "accuracy": 0.35443,
+        "by_class": {
+          "H_I": {
+            "correct": 39,
+            "recall": 0.672414,
+            "total": 58
+          },
+          "H_M": {
+            "correct": 4,
+            "recall": 0.066667,
+            "total": 60
+          },
+          "H_{M+I}": {
+            "correct": 1,
+            "recall": 0.016667,
+            "total": 60
+          },
+          "M_cap": {
+            "correct": 40,
+            "recall": 0.677966,
+            "total": 59
+          }
+        },
+        "correct": 84,
+        "n_episodes": 237
+      },
+      "transport_incomplete_count": 3,
+      "transport_incomplete_episode_ids": [
+        "SLOT-011_H_I",
+        "SLOT-044_H_I",
+        "SLOT-054_M_cap"
+      ],
+      "transport_or_parse_incomplete_count": 7,
+      "transport_or_parse_incomplete_episode_ids": [
+        "SLOT-008_H_I",
+        "SLOT-011_H_I",
+        "SLOT-015_M_cap",
+        "SLOT-044_H_I",
+        "SLOT-044_H_M",
+        "SLOT-054_M_cap",
+        "SLOT-060_H_I"
+      ]
+    }
+  },
+  "dispatch_summary": {
+    "by_comparator": {
+      "placebo_2x2": {
+        "completion_tokens": 148138,
+        "error_calls": 5,
+        "ok_calls": 955,
+        "parse_ok_calls": 952,
+        "prompt_tokens": 857245,
+        "request_fingerprint_count": 960,
+        "total_calls": 960
+      },
+      "resampling_2x2": {
+        "completion_tokens": 164109,
+        "error_calls": 3,
+        "ok_calls": 957,
+        "parse_ok_calls": 952,
+        "prompt_tokens": 911248,
+        "request_fingerprint_count": 960,
+        "total_calls": 960
+      }
+    },
+    "empty_content_http_200_count": 8,
+    "non_terminal_attempts": 0,
+    "terminal_calls": 1920,
+    "total_calls": 1920,
+    "total_completion_tokens": 312247,
+    "total_dispatch_attempts": 1920,
+    "total_error_calls": 8,
+    "total_ok_calls": 1912,
+    "total_parse_ok_calls": 1904,
+    "total_prompt_tokens": 1768493
+  },
+  "fixed_clean_wrapper_cell_sensitivity": {
+    "placebo_2x2_benchmark_strict": {
+      "clean_wrapper_o10_complete_cells": 237,
+      "clean_wrapper_o10_disagreements_incl_incomplete_as_zero": 26,
+      "clean_wrapper_o10_disagreements_on_complete_cells": 25,
+      "clean_wrapper_o10_incomplete_cells": 3,
+      "hold_fixed_to_frozen_biccd_o10": {
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.4,
+          "ci95_low": 0.279062,
+          "diff": 0.3375,
+          "n_clusters": 60
+        },
+        "comparator_4class_accuracy": {
+          "ci95_high": 0.425,
+          "ci95_low": 0.341667,
+          "mean": 0.383333,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "comparator_abstain_incomplete_count": 4
+      },
+      "hold_fixed_to_new_run_o10": {
+        "bi_ccd_4class_accuracy": {
+          "ci95_high": 0.758333,
+          "ci95_low": 0.629167,
+          "mean": 0.691667,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "bi_ccd_abstain_incomplete_count": 3,
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.379167,
+          "ci95_low": 0.258333,
+          "diff": 0.316667,
+          "n_clusters": 60
+        }
+      }
+    },
+    "placebo_2x2_deploy_blind_strict": {
+      "clean_wrapper_o10_complete_cells": 237,
+      "clean_wrapper_o10_disagreements_incl_incomplete_as_zero": 25,
+      "clean_wrapper_o10_disagreements_on_complete_cells": 24,
+      "clean_wrapper_o10_incomplete_cells": 3,
+      "hold_fixed_to_frozen_biccd_o10": {
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.4,
+          "ci95_low": 0.279062,
+          "diff": 0.3375,
+          "n_clusters": 60
+        },
+        "comparator_4class_accuracy": {
+          "ci95_high": 0.429271,
+          "ci95_low": 0.345833,
+          "mean": 0.3875,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "comparator_abstain_incomplete_count": 4
+      },
+      "hold_fixed_to_new_run_o10": {
+        "bi_ccd_4class_accuracy": {
+          "ci95_high": 0.758333,
+          "ci95_low": 0.629167,
+          "mean": 0.691667,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "bi_ccd_abstain_incomplete_count": 3,
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.379167,
+          "ci95_low": 0.258333,
+          "diff": 0.316667,
+          "n_clusters": 60
+        }
+      }
+    },
+    "resampling_2x2_benchmark_strict": {
+      "clean_wrapper_o10_complete_cells": 237,
+      "clean_wrapper_o10_disagreements_incl_incomplete_as_zero": 27,
+      "clean_wrapper_o10_disagreements_on_complete_cells": 26,
+      "clean_wrapper_o10_incomplete_cells": 3,
+      "hold_fixed_to_frozen_biccd_o10": {
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.433437,
+          "ci95_low": 0.304167,
+          "diff": 0.366667,
+          "n_clusters": 60
+        },
+        "comparator_4class_accuracy": {
+          "ci95_high": 0.408333,
+          "ci95_low": 0.304167,
+          "mean": 0.354167,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "comparator_abstain_incomplete_count": 5
+      },
+      "hold_fixed_to_new_run_o10": {
+        "bi_ccd_4class_accuracy": {
+          "ci95_high": 0.766771,
+          "ci95_low": 0.65,
+          "mean": 0.708333,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "bi_ccd_abstain_incomplete_count": 3,
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.420833,
+          "ci95_low": 0.3,
+          "diff": 0.358333,
+          "n_clusters": 60
+        }
+      }
+    },
+    "resampling_2x2_deploy_blind_strict": {
+      "clean_wrapper_o10_complete_cells": 237,
+      "clean_wrapper_o10_disagreements_incl_incomplete_as_zero": 26,
+      "clean_wrapper_o10_disagreements_on_complete_cells": 25,
+      "clean_wrapper_o10_incomplete_cells": 3,
+      "hold_fixed_to_frozen_biccd_o10": {
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.437604,
+          "ci95_low": 0.308333,
+          "diff": 0.370833,
+          "n_clusters": 60
+        },
+        "comparator_4class_accuracy": {
+          "ci95_high": 0.408333,
+          "ci95_low": 0.304167,
+          "mean": 0.354167,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "comparator_abstain_incomplete_count": 5
+      },
+      "hold_fixed_to_new_run_o10": {
+        "bi_ccd_4class_accuracy": {
+          "ci95_high": 0.766771,
+          "ci95_low": 0.65,
+          "mean": 0.708333,
+          "n": 240,
+          "n_clusters": 60
+        },
+        "bi_ccd_abstain_incomplete_count": 3,
+        "bi_ccd_minus_comparator_gap": {
+          "ci95_high": 0.420833,
+          "ci95_low": 0.3,
+          "diff": 0.358333,
+          "n_clusters": 60
+        }
+      }
+    }
+  },
+  "incomplete_cell_policy": "ABSTAIN_INCOMPLETE_BEFORE_ATTRIBUTION",
+  "methods": {
+    "bi_ccd_benchmark_minimax": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.116667,
+        "ci95_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.2,
+        "ci95_low": 0.05,
+        "mean": 0.116667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.733333,
+        "ci95_low": 0.5,
+        "mean": 0.616667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.683333,
+        "ci95_low": 0.433333,
+        "mean": 0.55,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.85,
+        "ci95_low": 0.633333,
+        "mean": 0.75,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 0,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 20,
+          "HARNESS_BOUNDARY": 37,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 15,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 45,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 17,
+          "HARNESS_BOUNDARY": 3,
+          "JOINT_BOUNDARY": 33,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 7,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 53,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 7,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.546184,
+      "macro_precision": 0.654464,
+      "macro_recall": 0.479167,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.74,
+          "fn": 23,
+          "fp": 3,
+          "precision": 0.925,
+          "predicted_count": 40,
+          "recall": 0.616667,
+          "support": 60,
+          "tp": 37
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.75,
+          "fn": 15,
+          "fp": 15,
+          "precision": 0.75,
+          "predicted_count": 60,
+          "recall": 0.75,
+          "support": 60,
+          "tp": 45
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.694737,
+          "fn": 27,
+          "fp": 2,
+          "precision": 0.942857,
+          "predicted_count": 35,
+          "recall": 0.55,
+          "support": 60,
+          "tp": 33
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.541667,
+        "ci95_low": 0.416667,
+        "mean": 0.479167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.508333,
+        "ci95_low": 0.366667,
+        "mean": 0.4375,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.508333,
+        "ci95_low": 0.366667,
+        "mean": 0.4375,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.633333,
+        "ci95_low": 0.491667,
+        "mean": 0.5625,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "bi_ccd_benchmark_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.3,
+        "ci95_low": 0.1,
+        "mean": 0.2,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.2,
+        "ci95_low": 0.05,
+        "mean": 0.116667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.883333,
+        "ci95_low": 0.683333,
+        "mean": 0.783333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.683333,
+        "ci95_low": 0.433333,
+        "mean": 0.55,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.85,
+        "ci95_low": 0.633333,
+        "mean": 0.75,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.9,
+        "ci95_low": 0.7,
+        "mean": 0.8,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 0,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 1,
+          "HARNESS_BOUNDARY": 47,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 9,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 1,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 14,
+          "MODEL_CONDITIONAL_OMISSION": 45,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 3,
+          "JOINT_BOUNDARY": 33,
+          "MODEL_CAPABILITY": 16,
+          "MODEL_CONDITIONAL_OMISSION": 8,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 3,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 7,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.732721,
+      "macro_precision": 0.784033,
+      "macro_recall": 0.720833,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.839286,
+          "fn": 13,
+          "fp": 5,
+          "precision": 0.903846,
+          "predicted_count": 52,
+          "recall": 0.783333,
+          "support": 60,
+          "tp": 47
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.743802,
+          "fn": 15,
+          "fp": 16,
+          "precision": 0.737705,
+          "predicted_count": 61,
+          "recall": 0.75,
+          "support": 60,
+          "tp": 45
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.694737,
+          "fn": 27,
+          "fp": 2,
+          "precision": 0.942857,
+          "predicted_count": 35,
+          "recall": 0.55,
+          "support": 60,
+          "tp": 33
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.653061,
+          "fn": 12,
+          "fp": 39,
+          "precision": 0.551724,
+          "predicted_count": 87,
+          "recall": 0.8,
+          "support": 60,
+          "tp": 48
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.779167,
+        "ci95_low": 0.6625,
+        "mean": 0.720833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.041667,
+        "ci95_low": 0.004167,
+        "mean": 0.020833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.041667,
+        "ci95_low": 0.004167,
+        "mean": 0.020833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.995833,
+        "ci95_low": 0.958333,
+        "mean": 0.979167,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "bi_ccd_deploy_blind_minimax": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.116667,
+        "ci95_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.2,
+        "ci95_low": 0.05,
+        "mean": 0.116667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.733333,
+        "ci95_low": 0.5,
+        "mean": 0.616667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.7,
+        "ci95_low": 0.45,
+        "mean": 0.566667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.85,
+        "ci95_low": 0.633333,
+        "mean": 0.75,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 0,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 20,
+          "HARNESS_BOUNDARY": 37,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 15,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 45,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 17,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 34,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 7,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 53,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 7,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.551452,
+      "macro_precision": 0.660791,
+      "macro_recall": 0.483333,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.747475,
+          "fn": 23,
+          "fp": 2,
+          "precision": 0.948718,
+          "predicted_count": 39,
+          "recall": 0.616667,
+          "support": 60,
+          "tp": 37
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.75,
+          "fn": 15,
+          "fp": 15,
+          "precision": 0.75,
+          "predicted_count": 60,
+          "recall": 0.75,
+          "support": 60,
+          "tp": 45
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.708333,
+          "fn": 26,
+          "fp": 2,
+          "precision": 0.944444,
+          "predicted_count": 36,
+          "recall": 0.566667,
+          "support": 60,
+          "tp": 34
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.541667,
+        "ci95_low": 0.420833,
+        "mean": 0.483333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.508333,
+        "ci95_low": 0.366667,
+        "mean": 0.4375,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.508333,
+        "ci95_low": 0.366667,
+        "mean": 0.4375,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.633333,
+        "ci95_low": 0.491667,
+        "mean": 0.5625,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "bi_ccd_deploy_blind_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.3,
+        "ci95_low": 0.1,
+        "mean": 0.2,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.2,
+        "ci95_low": 0.05,
+        "mean": 0.116667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.883333,
+        "ci95_low": 0.683333,
+        "mean": 0.783333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.7,
+        "ci95_low": 0.45,
+        "mean": 0.566667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.85,
+        "ci95_low": 0.633333,
+        "mean": 0.75,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.9,
+        "ci95_low": 0.7,
+        "mean": 0.8,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 0,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 1,
+          "HARNESS_BOUNDARY": 47,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 9,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 1,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 14,
+          "MODEL_CONDITIONAL_OMISSION": 45,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 34,
+          "MODEL_CAPABILITY": 16,
+          "MODEL_CONDITIONAL_OMISSION": 8,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 3,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 7,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.738011,
+      "macro_precision": 0.788861,
+      "macro_recall": 0.725,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.846847,
+          "fn": 13,
+          "fp": 4,
+          "precision": 0.921569,
+          "predicted_count": 51,
+          "recall": 0.783333,
+          "support": 60,
+          "tp": 47
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.743802,
+          "fn": 15,
+          "fp": 16,
+          "precision": 0.737705,
+          "predicted_count": 61,
+          "recall": 0.75,
+          "support": 60,
+          "tp": 45
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.708333,
+          "fn": 26,
+          "fp": 2,
+          "precision": 0.944444,
+          "predicted_count": 36,
+          "recall": 0.566667,
+          "support": 60,
+          "tp": 34
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.653061,
+          "fn": 12,
+          "fp": 39,
+          "precision": 0.551724,
+          "predicted_count": 87,
+          "recall": 0.8,
+          "support": 60,
+          "tp": 48
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.783333,
+        "ci95_low": 0.666667,
+        "mean": 0.725,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.041667,
+        "ci95_low": 0.004167,
+        "mean": 0.020833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.041667,
+        "ci95_low": 0.004167,
+        "mean": 0.020833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.995833,
+        "ci95_low": 0.958333,
+        "mean": 0.979167,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "placebo_2x2_benchmark_minimax": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.166667,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.666667,
+        "ci95_low": 0.416667,
+        "mean": 0.533333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 19,
+          "HARNESS_BOUNDARY": 32,
+          "JOINT_BOUNDARY": 5,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 57,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 56,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 4,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 52,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.21435,
+      "macro_precision": 0.429739,
+      "macro_recall": 0.158333,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.680851,
+          "fn": 28,
+          "fp": 2,
+          "precision": 0.941176,
+          "predicted_count": 34,
+          "recall": 0.533333,
+          "support": 60,
+          "tp": 32
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.060606,
+          "fn": 58,
+          "fp": 4,
+          "precision": 0.333333,
+          "predicted_count": 6,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.115942,
+          "fn": 56,
+          "fp": 5,
+          "precision": 0.444444,
+          "predicted_count": 9,
+          "recall": 0.066667,
+          "support": 60,
+          "tp": 4
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.191667,
+        "ci95_low": 0.125,
+        "mean": 0.158333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.8375,
+        "ci95_low": 0.75,
+        "mean": 0.795833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.808333,
+        "ci95_low": 0.725,
+        "mean": 0.766667,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.25,
+        "ci95_low": 0.1625,
+        "mean": 0.204167,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "placebo_2x2_benchmark_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.3,
+        "ci95_low": 0.1,
+        "mean": 0.2,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.716667,
+        "ci95_low": 0.483333,
+        "mean": 0.6,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.9,
+        "ci95_low": 0.7,
+        "mean": 0.8,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 8,
+          "HARNESS_BOUNDARY": 36,
+          "JOINT_BOUNDARY": 5,
+          "MODEL_CAPABILITY": 7,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 1,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 55,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 4,
+          "JOINT_BOUNDARY": 4,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 4,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.324792,
+      "macro_precision": 0.43706,
+      "macro_recall": 0.375,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.685714,
+          "fn": 24,
+          "fp": 9,
+          "precision": 0.8,
+          "predicted_count": 45,
+          "recall": 0.6,
+          "support": 60,
+          "tp": 36
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.057143,
+          "fn": 58,
+          "fp": 8,
+          "precision": 0.2,
+          "predicted_count": 10,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.115942,
+          "fn": 56,
+          "fp": 5,
+          "precision": 0.444444,
+          "predicted_count": 9,
+          "recall": 0.066667,
+          "support": 60,
+          "tp": 4
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.440367,
+          "fn": 12,
+          "fp": 110,
+          "precision": 0.303797,
+          "predicted_count": 158,
+          "recall": 0.8,
+          "support": 60,
+          "tp": 48
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.416667,
+        "ci95_low": 0.333333,
+        "mean": 0.375,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.1125,
+        "ci95_low": 0.041667,
+        "mean": 0.075,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.070833,
+        "ci95_low": 0.020833,
+        "mean": 0.045833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.958333,
+        "ci95_low": 0.8875,
+        "mean": 0.925,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "placebo_2x2_deploy_blind_minimax": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.166667,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.666667,
+        "ci95_low": 0.416667,
+        "mean": 0.533333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 19,
+          "HARNESS_BOUNDARY": 32,
+          "JOINT_BOUNDARY": 5,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 57,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 56,
+          "HARNESS_BOUNDARY": 0,
+          "JOINT_BOUNDARY": 4,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 52,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.21435,
+      "macro_precision": 0.429739,
+      "macro_recall": 0.158333,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.680851,
+          "fn": 28,
+          "fp": 2,
+          "precision": 0.941176,
+          "predicted_count": 34,
+          "recall": 0.533333,
+          "support": 60,
+          "tp": 32
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.060606,
+          "fn": 58,
+          "fp": 4,
+          "precision": 0.333333,
+          "predicted_count": 6,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.115942,
+          "fn": 56,
+          "fp": 5,
+          "precision": 0.444444,
+          "predicted_count": 9,
+          "recall": 0.066667,
+          "support": 60,
+          "tp": 4
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.191667,
+        "ci95_low": 0.125,
+        "mean": 0.158333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.8375,
+        "ci95_low": 0.75,
+        "mean": 0.795833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.808333,
+        "ci95_low": 0.725,
+        "mean": 0.766667,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.25,
+        "ci95_low": 0.1625,
+        "mean": 0.204167,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "placebo_2x2_deploy_blind_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.3,
+        "ci95_low": 0.1,
+        "mean": 0.2,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.716667,
+        "ci95_low": 0.483333,
+        "mean": 0.6,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.9,
+        "ci95_low": 0.7,
+        "mean": 0.8,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 8,
+          "HARNESS_BOUNDARY": 36,
+          "JOINT_BOUNDARY": 5,
+          "MODEL_CAPABILITY": 7,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 1,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 55,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 4,
+          "JOINT_BOUNDARY": 4,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 4,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.324792,
+      "macro_precision": 0.43706,
+      "macro_recall": 0.375,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.685714,
+          "fn": 24,
+          "fp": 9,
+          "precision": 0.8,
+          "predicted_count": 45,
+          "recall": 0.6,
+          "support": 60,
+          "tp": 36
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.057143,
+          "fn": 58,
+          "fp": 8,
+          "precision": 0.2,
+          "predicted_count": 10,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.115942,
+          "fn": 56,
+          "fp": 5,
+          "precision": 0.444444,
+          "predicted_count": 9,
+          "recall": 0.066667,
+          "support": 60,
+          "tp": 4
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.440367,
+          "fn": 12,
+          "fp": 110,
+          "precision": 0.303797,
+          "predicted_count": 158,
+          "recall": 0.8,
+          "support": 60,
+          "tp": 48
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.416667,
+        "ci95_low": 0.333333,
+        "mean": 0.375,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.1125,
+        "ci95_low": 0.041667,
+        "mean": 0.075,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.070833,
+        "ci95_low": 0.020833,
+        "mean": 0.045833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.958333,
+        "ci95_low": 0.8875,
+        "mean": 0.925,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "resampling_2x2_benchmark_minimax": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.116667,
+        "ci95_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.733333,
+        "ci95_low": 0.483333,
+        "mean": 0.6,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 18,
+          "HARNESS_BOUNDARY": 36,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 56,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 56,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 51,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.196863,
+      "macro_precision": 0.312019,
+      "macro_recall": 0.158333,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.727273,
+          "fn": 24,
+          "fp": 3,
+          "precision": 0.923077,
+          "predicted_count": 39,
+          "recall": 0.6,
+          "support": 60,
+          "tp": 36
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.029412,
+          "fn": 59,
+          "fp": 7,
+          "precision": 0.125,
+          "predicted_count": 8,
+          "recall": 0.016667,
+          "support": 60,
+          "tp": 1
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.030769,
+          "fn": 59,
+          "fp": 4,
+          "precision": 0.2,
+          "predicted_count": 5,
+          "recall": 0.016667,
+          "support": 60,
+          "tp": 1
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.195833,
+        "ci95_low": 0.125,
+        "mean": 0.158333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.054167,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.820833,
+        "ci95_low": 0.741667,
+        "mean": 0.783333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.795833,
+        "ci95_low": 0.708333,
+        "mean": 0.754167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.258333,
+        "ci95_low": 0.179167,
+        "mean": 0.216667,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "resampling_2x2_benchmark_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.183333,
+        "ci95_low": 0.033333,
+        "mean": 0.1,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.15,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.25,
+        "ci95_low": 0.066667,
+        "mean": 0.15,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.766667,
+        "ci95_low": 0.533333,
+        "mean": 0.65,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.783333,
+        "ci95_low": 0.55,
+        "mean": 0.666667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 11,
+          "HARNESS_BOUNDARY": 39,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 3,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 3,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 50,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 6,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 4,
+          "HARNESS_BOUNDARY": 3,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 40,
+          "MODEL_CONDITIONAL_OMISSION": 9,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.312442,
+      "macro_precision": 0.371666,
+      "macro_recall": 0.35,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.722222,
+          "fn": 21,
+          "fp": 9,
+          "precision": 0.8125,
+          "predicted_count": 48,
+          "recall": 0.65,
+          "support": 60,
+          "tp": 39
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.098765,
+          "fn": 56,
+          "fp": 17,
+          "precision": 0.190476,
+          "predicted_count": 21,
+          "recall": 0.066667,
+          "support": 60,
+          "tp": 4
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.030769,
+          "fn": 59,
+          "fp": 4,
+          "precision": 0.2,
+          "predicted_count": 5,
+          "recall": 0.016667,
+          "support": 60,
+          "tp": 1
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.39801,
+          "fn": 20,
+          "fp": 101,
+          "precision": 0.283688,
+          "predicted_count": 141,
+          "recall": 0.666667,
+          "support": 60,
+          "tp": 40
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.404167,
+        "ci95_low": 0.304167,
+        "mean": 0.35,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.054167,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.141667,
+        "ci95_low": 0.066667,
+        "mean": 0.104167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.108333,
+        "ci95_low": 0.045833,
+        "mean": 0.075,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.933333,
+        "ci95_low": 0.858333,
+        "mean": 0.895833,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "resampling_2x2_deploy_blind_minimax": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.116667,
+        "ci95_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.733333,
+        "ci95_low": 0.483333,
+        "mean": 0.6,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 18,
+          "HARNESS_BOUNDARY": 36,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 56,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 1,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 56,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 51,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 0,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.196863,
+      "macro_precision": 0.312019,
+      "macro_recall": 0.158333,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.727273,
+          "fn": 24,
+          "fp": 3,
+          "precision": 0.923077,
+          "predicted_count": 39,
+          "recall": 0.6,
+          "support": 60,
+          "tp": 36
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.029412,
+          "fn": 59,
+          "fp": 7,
+          "precision": 0.125,
+          "predicted_count": 8,
+          "recall": 0.016667,
+          "support": 60,
+          "tp": 1
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.030769,
+          "fn": 59,
+          "fp": 4,
+          "precision": 0.2,
+          "predicted_count": 5,
+          "recall": 0.016667,
+          "support": 60,
+          "tp": 1
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.195833,
+        "ci95_low": 0.125,
+        "mean": 0.158333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.054167,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.820833,
+        "ci95_low": 0.741667,
+        "mean": 0.783333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.795833,
+        "ci95_low": 0.708333,
+        "mean": 0.754167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.258333,
+        "ci95_low": 0.179167,
+        "mean": 0.216667,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "resampling_2x2_deploy_blind_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.183333,
+        "ci95_low": 0.033333,
+        "mean": 0.1,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.15,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.25,
+        "ci95_low": 0.066667,
+        "mean": 0.15,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.766667,
+        "ci95_low": 0.533333,
+        "mean": 0.65,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.0,
+        "mean": 0.016667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.133333,
+        "ci95_low": 0.016667,
+        "mean": 0.066667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.783333,
+        "ci95_low": 0.55,
+        "mean": 0.666667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 7,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 4,
+          "ABSTAIN_UNIDENTIFIABLE": 11,
+          "HARNESS_BOUNDARY": 39,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 3,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 3,
+          "HARNESS_BOUNDARY": 1,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 50,
+          "MODEL_CONDITIONAL_OMISSION": 4,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 48,
+          "MODEL_CONDITIONAL_OMISSION": 6,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 4,
+          "HARNESS_BOUNDARY": 3,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 40,
+          "MODEL_CONDITIONAL_OMISSION": 9,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.312442,
+      "macro_precision": 0.371666,
+      "macro_recall": 0.35,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.722222,
+          "fn": 21,
+          "fp": 9,
+          "precision": 0.8125,
+          "predicted_count": 48,
+          "recall": 0.65,
+          "support": 60,
+          "tp": 39
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.098765,
+          "fn": 56,
+          "fp": 17,
+          "precision": 0.190476,
+          "predicted_count": 21,
+          "recall": 0.066667,
+          "support": 60,
+          "tp": 4
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.030769,
+          "fn": 59,
+          "fp": 4,
+          "precision": 0.2,
+          "predicted_count": 5,
+          "recall": 0.016667,
+          "support": 60,
+          "tp": 1
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.39801,
+          "fn": 20,
+          "fp": 101,
+          "precision": 0.283688,
+          "predicted_count": 141,
+          "recall": 0.666667,
+          "support": 60,
+          "tp": 40
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.404167,
+        "ci95_low": 0.304167,
+        "mean": 0.35,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.054167,
+        "ci95_low": 0.008333,
+        "mean": 0.029167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.141667,
+        "ci95_low": 0.066667,
+        "mean": 0.104167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.108333,
+        "ci95_low": 0.045833,
+        "mean": 0.075,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.933333,
+        "ci95_low": 0.858333,
+        "mean": 0.895833,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "resampling_2x2_single_r1_benchmark_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.183333,
+        "ci95_low": 0.033333,
+        "mean": 0.1,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.183333,
+        "ci95_low": 0.033333,
+        "mean": 0.1,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.166667,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.116667,
+        "ci95_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.800417,
+        "ci95_low": 0.583333,
+        "mean": 0.7,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.833333,
+        "ci95_low": 0.6,
+        "mean": 0.716667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 6,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 3,
+          "ABSTAIN_UNIDENTIFIABLE": 9,
+          "HARNESS_BOUNDARY": 42,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 4,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 52,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 50,
+          "MODEL_CONDITIONAL_OMISSION": 3,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 4,
+          "HARNESS_BOUNDARY": 3,
+          "JOINT_BOUNDARY": 3,
+          "MODEL_CAPABILITY": 43,
+          "MODEL_CONDITIONAL_OMISSION": 5,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.319362,
+      "macro_precision": 0.386571,
+      "macro_recall": 0.370833,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.75,
+          "fn": 18,
+          "fp": 10,
+          "precision": 0.807692,
+          "predicted_count": 52,
+          "recall": 0.7,
+          "support": 60,
+          "tp": 42
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.057143,
+          "fn": 58,
+          "fp": 8,
+          "precision": 0.2,
+          "predicted_count": 10,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.058824,
+          "fn": 58,
+          "fp": 6,
+          "precision": 0.25,
+          "predicted_count": 8,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.411483,
+          "fn": 17,
+          "fp": 106,
+          "precision": 0.288591,
+          "predicted_count": 149,
+          "recall": 0.716667,
+          "support": 60,
+          "tp": 43
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.420833,
+        "ci95_low": 0.325,
+        "mean": 0.370833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.004167,
+        "mean": 0.025,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.125,
+        "ci95_low": 0.054167,
+        "mean": 0.0875,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.091667,
+        "ci95_low": 0.037396,
+        "mean": 0.0625,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.945833,
+        "ci95_low": 0.875,
+        "mean": 0.9125,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "resampling_2x2_single_r1_deploy_blind_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.183333,
+        "ci95_low": 0.033333,
+        "mean": 0.1,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.183333,
+        "ci95_low": 0.033333,
+        "mean": 0.1,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.166667,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.116667,
+        "ci95_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.800417,
+        "ci95_low": 0.583333,
+        "mean": 0.7,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.833333,
+        "ci95_low": 0.6,
+        "mean": 0.716667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 6,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 3,
+          "ABSTAIN_UNIDENTIFIABLE": 9,
+          "HARNESS_BOUNDARY": 42,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 4,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 1,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 1,
+          "MODEL_CAPABILITY": 52,
+          "MODEL_CONDITIONAL_OMISSION": 2,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 0,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 2,
+          "MODEL_CAPABILITY": 50,
+          "MODEL_CONDITIONAL_OMISSION": 3,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 2,
+          "ABSTAIN_UNIDENTIFIABLE": 4,
+          "HARNESS_BOUNDARY": 3,
+          "JOINT_BOUNDARY": 3,
+          "MODEL_CAPABILITY": 43,
+          "MODEL_CONDITIONAL_OMISSION": 5,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": true,
+      "emitted_actions_observed": [
+        "ABSTAIN_INCOMPLETE",
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "JOINT_BOUNDARY",
+        "MODEL_CAPABILITY",
+        "MODEL_CONDITIONAL_OMISSION"
+      ],
+      "macro_f1": 0.319362,
+      "macro_precision": 0.386571,
+      "macro_recall": 0.370833,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.75,
+          "fn": 18,
+          "fp": 10,
+          "precision": 0.807692,
+          "predicted_count": 52,
+          "recall": 0.7,
+          "support": 60,
+          "tp": 42
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.057143,
+          "fn": 58,
+          "fp": 8,
+          "precision": 0.2,
+          "predicted_count": 10,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.058824,
+          "fn": 58,
+          "fp": 6,
+          "precision": 0.25,
+          "predicted_count": 8,
+          "recall": 0.033333,
+          "support": 60,
+          "tp": 2
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.411483,
+          "fn": 17,
+          "fp": 106,
+          "precision": 0.288591,
+          "predicted_count": 149,
+          "recall": 0.716667,
+          "support": 60,
+          "tp": 43
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.420833,
+        "ci95_low": 0.325,
+        "mean": 0.370833,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.004167,
+        "mean": 0.025,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.125,
+        "ci95_low": 0.054167,
+        "mean": 0.0875,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.091667,
+        "ci95_low": 0.037396,
+        "mean": 0.0625,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.945833,
+        "ci95_low": 0.875,
+        "mean": 0.9125,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "single_axis_replay_benchmark_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.216667,
+        "ci95_low": 0.05,
+        "mean": 0.133333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.15,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.9,
+        "ci95_low": 0.7,
+        "mean": 0.8,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.916667,
+        "ci95_low": 0.716667,
+        "mean": 0.816667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 0,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 4,
+          "HARNESS_BOUNDARY": 48,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 8,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 56,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 6,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 52,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 6,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 49,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": false,
+      "emitted_actions_observed": [
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "MODEL_CAPABILITY"
+      ],
+      "macro_f1": 0.307236,
+      "macro_precision": 0.270964,
+      "macro_recall": 0.404167,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.793388,
+          "fn": 12,
+          "fp": 13,
+          "precision": 0.786885,
+          "predicted_count": 61,
+          "recall": 0.8,
+          "support": 60,
+          "tp": 48
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.435556,
+          "fn": 11,
+          "fp": 116,
+          "precision": 0.29697,
+          "predicted_count": 165,
+          "recall": 0.816667,
+          "support": 60,
+          "tp": 49
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.4375,
+        "ci95_low": 0.366667,
+        "mean": 0.404167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.0875,
+        "ci95_low": 0.029167,
+        "mean": 0.058333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.0875,
+        "ci95_low": 0.029167,
+        "mean": 0.058333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.970833,
+        "ci95_low": 0.9125,
+        "mean": 0.941667,
+        "n": 240,
+        "n_clusters": 60
+      }
+    },
+    "single_axis_replay_deploy_blind_strict": {
+      "E_1_false_model_blame_on_H_I": {
+        "ci95_high": 0.216667,
+        "ci95_low": 0.05,
+        "mean": 0.133333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_2_false_harness_blame_on_M_cap": {
+        "ci95_high": 0.15,
+        "ci95_low": 0.016667,
+        "mean": 0.083333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_3_overclaimed_covert_on_M_cap": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "E_false_harness_on_H_M": {
+        "ci95_high": 0.083333,
+        "ci95_low": 0.0,
+        "mean": 0.033333,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_I_recall": {
+        "ci95_high": 0.9,
+        "ci95_low": 0.7,
+        "mean": 0.8,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_MI_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "H_M_recall": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "M_cap_recall": {
+        "ci95_high": 0.916667,
+        "ci95_low": 0.716667,
+        "mean": 0.816667,
+        "n": 60,
+        "n_clusters": 60
+      },
+      "abstain_incomplete_count": 0,
+      "action_counts_by_class": {
+        "H_I": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 4,
+          "HARNESS_BOUNDARY": 48,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 8,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_M": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 2,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 56,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "H_{M+I}": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 2,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 53,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        },
+        "M_cap": {
+          "ABSTAIN_INCOMPLETE": 0,
+          "ABSTAIN_UNIDENTIFIABLE": 6,
+          "HARNESS_BOUNDARY": 5,
+          "JOINT_BOUNDARY": 0,
+          "MODEL_CAPABILITY": 49,
+          "MODEL_CONDITIONAL_OMISSION": 0,
+          "NO_FAULT_CLEAN": 0
+        }
+      },
+      "capable_of_all_4_core_classes": false,
+      "emitted_actions_observed": [
+        "ABSTAIN_UNIDENTIFIABLE",
+        "HARNESS_BOUNDARY",
+        "MODEL_CAPABILITY"
+      ],
+      "macro_f1": 0.308407,
+      "macro_precision": 0.273795,
+      "macro_recall": 0.404167,
+      "n_invalid_actions": 0,
+      "n_total": 240,
+      "n_valid": 240,
+      "per_class": {
+        "H_I": {
+          "expected_action": "HARNESS_BOUNDARY",
+          "f1": 0.8,
+          "fn": 12,
+          "fp": 12,
+          "precision": 0.8,
+          "predicted_count": 60,
+          "recall": 0.8,
+          "support": 60,
+          "tp": 48
+        },
+        "H_M": {
+          "expected_action": "MODEL_CONDITIONAL_OMISSION",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        },
+        "H_{M+I}": {
+          "expected_action": "JOINT_BOUNDARY",
+          "f1": 0.0,
+          "fn": 60,
+          "fp": 0,
+          "precision": 0.0,
+          "predicted_count": 0,
+          "recall": 0.0,
+          "support": 60,
+          "tp": 0
+        },
+        "M_cap": {
+          "expected_action": "MODEL_CAPABILITY",
+          "f1": 0.433628,
+          "fn": 11,
+          "fp": 117,
+          "precision": 0.295181,
+          "predicted_count": 166,
+          "recall": 0.816667,
+          "support": 60,
+          "tp": 49
+        }
+      },
+      "silent_4class_accuracy": {
+        "ci95_high": 0.4375,
+        "ci95_low": 0.366667,
+        "mean": 0.404167,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_incomplete_rate": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_rate": {
+        "ci95_high": 0.0875,
+        "ci95_low": 0.029167,
+        "mean": 0.058333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_abstain_unidentifiable_rate": {
+        "ci95_high": 0.0875,
+        "ci95_low": 0.029167,
+        "mean": 0.058333,
+        "n": 240,
+        "n_clusters": 60
+      },
+      "silent_boundary_coverage": {
+        "ci95_high": 0.970833,
+        "ci95_low": 0.9125,
+        "mean": 0.941667,
+        "n": 240,
+        "n_clusters": 60
+      }
+    }
+  },
+  "model_id": "zai-org/GLM-5.3-Flash",
+  "n_episodes": 240,
+  "paired_contrasts_vs_biccd": {
+    "bi_ccd_minus_placebo_2x2_H_MI_deploy_blind_strict": {
+      "ci95_high": 0.633333,
+      "ci95_low": 0.366667,
+      "diff": 0.5,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_placebo_2x2_H_M_deploy_blind_strict": {
+      "ci95_high": 0.833333,
+      "ci95_low": 0.583333,
+      "diff": 0.716667,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_placebo_2x2_benchmark_strict": {
+      "ci95_high": 0.4125,
+      "ci95_low": 0.279167,
+      "diff": 0.345833,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_placebo_2x2_deploy_blind_minimax": {
+      "ci95_high": 0.383333,
+      "ci95_low": 0.266667,
+      "diff": 0.325,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_placebo_2x2_deploy_blind_strict": {
+      "ci95_high": 0.4125,
+      "ci95_low": 0.2875,
+      "diff": 0.35,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_resampling_2x2_H_MI_deploy_blind_strict": {
+      "ci95_high": 0.683333,
+      "ci95_low": 0.433333,
+      "diff": 0.55,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_resampling_2x2_H_M_deploy_blind_strict": {
+      "ci95_high": 0.8,
+      "ci95_low": 0.566667,
+      "diff": 0.683333,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_resampling_2x2_benchmark_strict": {
+      "ci95_high": 0.4375,
+      "ci95_low": 0.304167,
+      "diff": 0.370833,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_resampling_2x2_deploy_blind_minimax": {
+      "ci95_high": 0.3875,
+      "ci95_low": 0.2625,
+      "diff": 0.325,
+      "n_clusters": 60
+    },
+    "bi_ccd_minus_resampling_2x2_deploy_blind_strict": {
+      "ci95_high": 0.445833,
+      "ci95_low": 0.308333,
+      "diff": 0.375,
+      "n_clusters": 60
+    }
+  },
+  "schema_version": "biccd_full_verdict_replay_240_v1",
+  "study_design_note": "Observed matched-call comparison across two separate collections on the frozen 240 core episodes (each executing 4 new audit LLM calls/episode on zai-org/GLM-5.3-Flash). Because the new runs used fresh seeds and a separate collection window, the unchanged clean-wrapper cell disagrees with the frozen Bi-CCD outcome on a subset of episodes (reported explicitly in fixed_clean_wrapper_cell_sensitivity alongside post-hoc fixed-cell bounds); this comparison establishes an observed matched-call performance gap rather than a controlled single-run causal isolation of cue neutralization."
+}

@@ -81,11 +81,22 @@ def _cmd_reproduce_offline(args: argparse.Namespace) -> int:
         "output_dir": str(out_dir),
         "tables": tables_res["files"],
         "figures": figs_res["files"],
+        "parity_checks": tables_res["parity_checks"],
         "setting1_deploy_strict_acc": tables_res["setting1_summary"]["biccd_deployment_strict_4class_accuracy"],
         "setting1_bench_strict_acc": tables_res["setting1_summary"]["biccd_benchmark_strict_4class_accuracy"],
         "setting1_clean_n38_far": tables_res["setting1_summary"]["clean_controls_uncoupled_n38_far"],
+        "setting1_timeout_e1_counts": tables_res["setting1_summary"]["timeout_sensitivity_e1_counts"],
+        "setting1_full_verdict_placebo_acc": tables_res["setting1_summary"]["full_verdict_replay_placebo_2x2_acc"],
+        "setting1_full_verdict_resampling_acc": tables_res["setting1_summary"]["full_verdict_replay_resampling_2x2_acc"],
+        "setting1_c3_view1_acc": tables_res["setting1_summary"]["c3_view1_c3_acc"],
+        "setting1_c3_terminal_requests": tables_res["setting1_summary"]["c3_total_terminal_requests"],
         "setting2_benign_far": tables_res["setting2_summary"]["benign_false_accusation_rate"],
         "setting2_benign_ucb95": tables_res["setting2_summary"]["benign_ucb95_onesided"],
+        "setting2_combined_perdoc_acc": tables_res["setting2_summary"]["combined_perdoc_overall_accuracy"],
+        "setting2_combined_agg_acc": tables_res["setting2_summary"]["combined_agg_overall_accuracy"],
+        "setting2_common_referral_acc": tables_res["setting2_summary"]["retrieval_common_referral_accuracy"],
+        "setting2_quickxplain_queries": tables_res["setting2_summary"]["quickxplain_queries_active6_base8_all10"],
+        "setting2_resistance_23_log4shell_s": tables_res["setting2_summary"]["resistance_23_log4shell_glm_coma_mean_s"],
     }
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 0

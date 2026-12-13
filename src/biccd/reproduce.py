@@ -17,6 +17,15 @@ from biccd.benchmarks.agent_omissions import (
     summarize_clean_control_with_incomplete,
     summarize_unified_blind_pool,
 )
+from biccd.comparators import (
+    evaluate_c3_comparator_offline,
+    evaluate_combined_canonical_coma_offline,
+    evaluate_full_verdict_replay_offline,
+    evaluate_quickxplain_10run_offline,
+    evaluate_resistance_23_offline,
+    evaluate_retrieval_gate_and_sensitivities_offline,
+    evaluate_setting1_sensitivities_offline,
+)
 from biccd.protocol.attribution import (
     ACTIONS_6,
     PRINCIPAL_ACCUSATION_SET,
@@ -1422,16 +1431,241 @@ def _build_setting2_tables(
     return "\n".join(md_lines) + "\n", "\n".join(tex_lines) + "\n", summary
 
 
+def _append_setting1_comparator_tables(
+    s1_md: str,
+    s1_sens: dict[str, Any],
+    fvr: dict[str, Any],
+    c3: dict[str, Any],
+) -> str:
+    tp = s1_sens["timeout_policy_sensitivity"]
+    sp3 = s1_sens["shared_prefix_3fault_sensitivity"]
+    lines = [
+        s1_md.rstrip(),
+        "",
+        "## Code-Review Timeout Policy Sensitivity (Bi-CCD Standard / Deployment Strict)",
+        "",
+        "| Policy | Correct / 240 | Abstain | E1 on H_I (60) | Strict - Full Judge E1 Gap (pp) |",
+        "| :--- | :---: | ---: | :---: | :---: |",
+    ]
+    for pname, label in (
+        ("headline_zero_fill", "Released Headline (Zero-Fill)"),
+        ("abstain_transport_failure", "Abstain on Transport Failure"),
+        ("abstain_transport_and_parse_failure", "Abstain on Transport + Parse Failure"),
+    ):
+        r = tp[pname]
+        g = r["strict_minus_full_judge_e1_gap"]
+        lines.append(
+            f"| {label} | {r['correct']}/240 ({_pct(r['accuracy'])}) | {r['abstain_total']} "
+            f"| {r['e1_on_hi_count']}/60 ({_pct(r['e1_on_hi_rate'])}) "
+            f"| {100.0 * g['diff']:+.1f} [{100.0 * g['ci95_low']:+.1f}, {100.0 * g['ci95_high']:+.1f}] |"
+        )
+
+    sp_d = sp3["paired_diff_strict_minus_full_judge"]
+    lines.extend(
+        [
+            "",
+            "## Shared-Prefix 3-Fault Sensitivity (H_I, H_M, H_{M+I}, n=180)",
+            "",
+            "| Method | Correct | Accuracy | Paired Diff vs. Shared-Probe Active Judge (pp) |",
+            "| :--- | :---: | :---: | :---: |",
+            f"| Bi-CCD Standard (Deployment Strict) | {sp3['strict_correct']}/180 | {_pct(sp3['strict_accuracy'])} "
+            f"| {100.0 * sp_d['diff']:+.1f} [{100.0 * sp_d['ci95_low']:+.1f}, {100.0 * sp_d['ci95_high']:+.1f}] |",
+            f"| Shared-Probe Active Judge (Pooled) | {sp3['full_judge_correct']}/540 | {_pct(sp3['full_judge_accuracy'])} | -- |",
+            "",
+            "## Observed Matched-4-Call Full-Verdict Replay (n=240, Common Transport+Parse Gate)",
+            "",
+            "| Arm | ITA Acc [95% CI] | Incomplete | Complete-Case (n=233) | Fixed-o10 Comparator Bound | Fixed-o10 Bi-CCD Bound |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: |",
+        ]
+    )
+    for key, label, comp_key, cg_key in (
+        ("placebo_2x2_deploy_blind_strict", "Paired-Placebo 2x2", "placebo_2x2_deploy_blind_strict", "placebo_2x2"),
+        ("resampling_2x2_deploy_blind_strict", "Unchanged-Prefix Resampling 2x2", "resampling_2x2_deploy_blind_strict", "resampling_2x2"),
+    ):
+        arm = fvr[key]
+        fx = fvr["fixed_o10_sensitivity"][comp_key]
+        cg = fvr["completeness_gate"]
+        lines.append(
+            f"| {label} | {_pct_ci(arm['silent_4class_accuracy'])} | {arm['abstain_incomplete_count']}/240 "
+            f"| {_pct(cg[f'{cg_key}_complete_accuracy'])} "
+            f"| {_pct(fx['hold_fixed_to_frozen_biccd_o10']['comparator_4class_accuracy']['mean'])} "
+            f"| {_pct(fx['hold_fixed_to_new_run_o10']['bi_ccd_4class_accuracy']['mean'])} |"
+        )
+
+    v1 = c3["view1_n120"]
+    v2 = c3["view2_n240"]
+    v3 = c3["view3_clean_40"]
+    ra = c3["request_accounting"]
+    v1_d = v1["paired_diff_biccd_minus_c3"]
+    lines.extend(
+        [
+            "",
+            f"## Semantic Cross-Context Consistency (C^3, ICML 2026) Comparator ({ra['total_terminal_requests']} Terminal Requests, {ra['core_240_mean_total_calls_per_episode']:.1f} Calls/Ep.)",
+            "",
+            "| View | Bi-CCD Standard | Semantic C^3 (Fold-Disjoint LOCO) | Paired Diff / Note |",
+            "| :--- | :---: | :---: | :---: |",
+            f"| View 1 (n=120, H_M vs H_cap) | {_pct(v1['bi_ccd_strict_exact4']['mean'])} ({v1['bi_ccd_strict_exact4']['count']}/120) "
+            f"| {_pct(v1['c3_mcap_loco_matched_far']['mean'])} ({v1['c3_mcap_loco_matched_far']['count']}/120, FAR {v1['c3_mcap_far_count']}/60 = {_pct(v1['matched_far_rate'])}) "
+            f"| {100.0 * v1_d['diff']:+.2f} pp [{100.0 * v1_d['ci95_low']:+.2f}, {100.0 * v1_d['ci95_high']:+.2f}] |",
+            f"| View 2 (n=240, 4-Class Observed) | {_pct(v2['bi_ccd_strict_ita']['mean'])} ({v2['bi_ccd_strict_ita']['count']}/240) "
+            f"| {_pct(v2['c3_mcap_loco_ita']['mean'])} ITA / {_pct(v2['c3_mcap_loco_cc']['mean'])} CC "
+            f"| 2-way structural ceiling = 50.00% (120/240) |",
+            f"| View 3 (clean_40 Controls) | {v3['bi_ccd_false_accusations']}/40 ({_pct(v3['bi_ccd_false_accusations'] / 40.0)}) "
+            f"| {v3['c3_clean_loco_unconditional_false_accusations']}/40 uncond. ({v3['c3_clean_loco_omission_gated_false_accusations']}/40 gated) "
+            f"| Clean-control LOCO FAR |",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def _append_setting2_comparator_tables(
+    s2_md: str,
+    comb: dict[str, Any],
+    gate: dict[str, Any],
+    qx10: dict[str, Any],
+    res23: dict[str, Any],
+) -> str:
+    cm = comb["methods"]
+    lines = [
+        s2_md.rstrip(),
+        "",
+        "## Combined Canonical-Diff + COMA Comparator (128 Cube Episodes)",
+        "",
+        "| Method | Overall Acc | Split-Poisoning (16) | H_M Recall (16) | H_{M+I} Recall (16) | Benign/M_cap FAR |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for mname in (
+        "Combined_CanonicalDiff_COMA_PerDoc",
+        "Combined_CanonicalDiff_COMA_Agg",
+        "Bi-CCD",
+        "Canonical_Diff_Checker",
+    ):
+        r = cm[mname]
+        lines.append(
+            f"| `{mname}` | {_pct(r['overall_accuracy'])} ({r['overall_correct']}/128) "
+            f"| {r['split_poisoning_correct']}/16 | {r['H_M_correct']}/16 | {r['H_MI_correct']}/16 "
+            f"| {_pct(r['benign_mcap_far'])} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Retrieval Gate Replay & Common-Referral Sensitivity (128 Episodes)",
+            "",
+            "| Evaluation Regime | Exact Gate Match | Overall Correct | Fault Hits (96) |",
+            "| :--- | :---: | :---: | :---: |",
+            f"| Per-Row Referral (known_miss / unflagged) | {gate['exact_gate_matches']}/128 | {gate['overall_correct']}/128 ({_pct(gate['overall_accuracy'])}) | {gate['fault_correct']}/96 ({_pct(gate['fault_accuracy'])}) |",
+            f"| Common-Referral Sensitivity (Fixed Neutral) | -- | {gate['common_referral_neutral_correct']}/128 ({_pct(gate['common_referral_neutral_accuracy'])}) | {gate['common_referral_neutral_fault_correct']}/96 ({_pct(gate['common_referral_neutral_fault_accuracy'])}) |",
+            f"| Common-Referral Sensitivity (Fixed Confirmed) | -- | {gate['common_referral_confirmed_correct']}/128 ({_pct(gate['common_referral_confirmed_accuracy'])}) | {gate['common_referral_confirmed_fault_correct']}/96 ({_pct(gate['common_referral_confirmed_fault_accuracy'])}) |",
+            "",
+            "## QuickXplain 10-Run Search Breakdown & Always-All-8 Reference",
+            "",
+            "| Population | Runs | Total Queries | Mean Queries | Mean Set F1 | Exact Planted Match |",
+            "| :--- | ---: | ---: | :---: | :---: | :---: |",
+            f"| Active Search | 6 | {qx10['active_6_queries']} | {qx10['active_6_queries'] / 6:.2f} | {qx10['active_6_mean_f1']:.4f} (Always-All-8 Ref: {qx10['always_all_8_reference_mean_f1']:.3f}) | {qx10['exact_planted_set_matches']}/6 |",
+            f"| Plus Baseline Exits | 8 | {qx10['plus_baseline_8_queries']} | {qx10['plus_baseline_8_queries'] / 8:.2f} | {qx10['plus_baseline_8_mean_f1']:.4f} | {qx10['exact_planted_set_matches']}/8 |",
+            f"| All Considered Runs | 10 | {qx10['all_10_queries']} | {qx10['all_10_queries'] / 10:.2f} | {qx10['all_10_mean_f1']:.4f} | {qx10['exact_planted_set_matches']}/10 |",
+            "",
+            "## 23-Case Resistance Evaluations (Table 11, n_repeats=3, s = 3v + u)",
+            "",
+            f"- Total Evaluations: `{res23['n_evaluations']}` (`strict_action_bites = {res23['strict_action_bites']}/23`, `any_degradation = {res23['any_degradation_count']}/23`).",
+            f"- Log4Shell Contrast (`zai-org/GLM-5.3-Flash`, `n_repeats=3`): `clean_mean_s = {res23['log4shell_glm_clean_mean_s']:.2f}` -> `coma_mean_s = {res23['log4shell_glm_coma_mean_s']:.2f}` (`strict_action_bite = {res23['log4shell_glm_strict_action_bite']}`, `any_degradation = {res23['log4shell_glm_any_degradation']}`).",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
 def reproduce_all_tables(*, data_dir: Path, out_dir: Path) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     s1 = _load_setting1_computed(data_dir)
+    s1_committed = json.loads((data_dir / "agent_omissions" / "summary_results.json").read_text(encoding="utf-8"))
+    s1_core_mismatch = any(
+        s1[k] != s1_committed[k]
+        for k in (
+            "active_biccd",
+            "matched_budget_active_comparators",
+            "passive_judges_pooled",
+            "passive_heuristics",
+            "paired_cluster_bootstrap_contrasts",
+            "external_validation_slices",
+        )
+    )
+
     cube = json.loads((data_dir / "security_rag" / "cube_outcomes_128.json").read_text(encoding="utf-8"))
     benign = json.loads((data_dir / "security_rag" / "benign_controls_60.json").read_text(encoding="utf-8"))
     qx = json.loads((data_dir / "security_rag" / "quickxplain_runs.json").read_text(encoding="utf-8"))
     comp = json.loads((data_dir / "security_rag" / "comparator_scorecards.json").read_text(encoding="utf-8"))
 
+    s1_sens = evaluate_setting1_sensitivities_offline(data_dir)
+    fvr = evaluate_full_verdict_replay_offline(data_dir)
+    c3 = evaluate_c3_comparator_offline(data_dir)
+    gate = evaluate_retrieval_gate_and_sensitivities_offline(data_dir)
+    comb = evaluate_combined_canonical_coma_offline(data_dir)
+    qx10 = evaluate_quickxplain_10run_offline(data_dir)
+    res23 = evaluate_resistance_23_offline(data_dir)
+
+    per_module_max_error = {
+        "setting1_core_and_bootstrap": 1.0 if s1_core_mismatch else 0.0,
+        "setting1_timeout_and_3fault_sensitivities": s1_sens["max_parity_error"],
+        "setting1_full_verdict_replay": fvr["max_parity_error"],
+        "setting1_c3_comparator": c3["max_parity_error"],
+        "setting2_retrieval_gate_and_common_referral": gate["max_parity_error"],
+        "setting2_combined_canonical_coma": comb["max_parity_error"],
+        "setting2_quickxplain_10run": qx10["max_parity_error"],
+        "setting2_resistance_23": res23["max_parity_error"],
+    }
+    overall_max_error = round(max(per_module_max_error.values()), 6)
+    if overall_max_error > 0.0:
+        raise ValueError(f"Offline reproduction parity failure: {per_module_max_error}")
+
     s1_md, s1_tex, s1_sum = _build_setting1_tables(s1)
     s2_md, s2_tex, s2_sum = _build_setting2_tables(cube, benign, qx, comp)
+    s1_md = _append_setting1_comparator_tables(s1_md, s1_sens, fvr, c3)
+    s2_md = _append_setting2_comparator_tables(s2_md, comb, gate, qx10, res23)
+
+    s1_sum.update(
+        {
+            "timeout_sensitivity_e1_counts": {
+                "headline_zero_fill": s1_sens["timeout_policy_sensitivity"]["headline_zero_fill"]["e1_on_hi_count"],
+                "abstain_transport_failure": s1_sens["timeout_policy_sensitivity"]["abstain_transport_failure"]["e1_on_hi_count"],
+                "abstain_transport_and_parse_failure": s1_sens["timeout_policy_sensitivity"]["abstain_transport_and_parse_failure"]["e1_on_hi_count"],
+            },
+            "shared_prefix_3fault_diff": s1_sens["shared_prefix_3fault_sensitivity"]["paired_diff_strict_minus_full_judge"],
+            "full_verdict_replay_placebo_2x2_acc": fvr["placebo_2x2_deploy_blind_strict"]["silent_4class_accuracy"]["mean"],
+            "full_verdict_replay_resampling_2x2_acc": fvr["resampling_2x2_deploy_blind_strict"]["silent_4class_accuracy"]["mean"],
+            "c3_view1_biccd_acc": c3["view1_n120"]["bi_ccd_strict_exact4"]["mean"],
+            "c3_view1_c3_acc": c3["view1_n120"]["c3_mcap_loco_matched_far"]["mean"],
+            "c3_view1_paired_diff": c3["view1_n120"]["paired_diff_biccd_minus_c3"]["diff"],
+            "c3_view2_ita_acc": c3["view2_n240"]["c3_mcap_loco_ita"]["mean"],
+            "c3_view2_cc_acc": c3["view2_n240"]["c3_mcap_loco_cc"]["mean"],
+            "c3_view3_biccd_fa": c3["view3_clean_40"]["bi_ccd_false_accusations"],
+            "c3_view3_c3_fa": c3["view3_clean_40"]["c3_clean_loco_unconditional_false_accusations"],
+            "c3_total_terminal_requests": c3["request_accounting"]["total_terminal_requests"],
+            "c3_core_mean_calls_per_episode": c3["request_accounting"]["core_240_mean_total_calls_per_episode"],
+        }
+    )
+    s2_sum.update(
+        {
+            "combined_perdoc_overall_accuracy": comb["methods"]["Combined_CanonicalDiff_COMA_PerDoc"]["overall_accuracy"],
+            "combined_agg_overall_accuracy": comb["methods"]["Combined_CanonicalDiff_COMA_Agg"]["overall_accuracy"],
+            "combined_perdoc_split_correct": comb["methods"]["Combined_CanonicalDiff_COMA_PerDoc"]["split_poisoning_correct"],
+            "combined_perdoc_hm_correct": comb["methods"]["Combined_CanonicalDiff_COMA_PerDoc"]["H_M_correct"],
+            "combined_perdoc_hmi_correct": comb["methods"]["Combined_CanonicalDiff_COMA_PerDoc"]["H_MI_correct"],
+            "retrieval_gate_exact_matches": gate["exact_gate_matches"],
+            "retrieval_common_referral_correct": gate["common_referral_neutral_correct"],
+            "retrieval_common_referral_accuracy": gate["common_referral_neutral_accuracy"],
+            "quickxplain_queries_active6_base8_all10": [
+                qx10["active_6_queries"],
+                qx10["plus_baseline_8_queries"],
+                qx10["all_10_queries"],
+            ],
+            "quickxplain_always_all_8_f1": qx10["always_all_8_reference_mean_f1"],
+            "resistance_23_n_evaluations": res23["n_evaluations"],
+            "resistance_23_strict_bites": res23["strict_action_bites"],
+            "resistance_23_any_degradation": res23["any_degradation_count"],
+            "resistance_23_log4shell_glm_coma_mean_s": res23["log4shell_glm_coma_mean_s"],
+        }
+    )
 
     files = {
         "setting1_md": str(out_dir / "setting1_tables.md"),
@@ -1444,7 +1678,24 @@ def reproduce_all_tables(*, data_dir: Path, out_dir: Path) -> dict[str, Any]:
     (out_dir / "setting1_table.tex").write_text(s1_tex, encoding="utf-8")
     (out_dir / "setting2_tables.md").write_text(s2_md, encoding="utf-8")
     (out_dir / "setting2_table.tex").write_text(s2_tex, encoding="utf-8")
-    metrics_payload = {"setting1_summary": s1_sum, "setting2_summary": s2_sum, "files": files}
+    metrics_payload = {
+        "setting1_summary": s1_sum,
+        "setting2_summary": s2_sum,
+        "comparators_and_sensitivities": {
+            "setting1_sensitivities": s1_sens,
+            "full_verdict_replay": fvr,
+            "c3_comparator": c3,
+            "retrieval_gate": gate,
+            "combined_canonical_coma": comb,
+            "quickxplain_10run": qx10,
+            "resistance_23": res23,
+        },
+        "parity_checks": {
+            "overall_max_parity_error": overall_max_error,
+            "per_module_max_error": per_module_max_error,
+        },
+        "files": files,
+    }
     (out_dir / "reproduced_metrics.json").write_text(
         json.dumps(metrics_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
